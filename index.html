@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App</title>
+
+  <!-- Correct CSS path -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Left Side: Add Task Form -->
+    <div class="form-container">
+      <h2>Add a Task</h2>
+      <input type="text" id="title" placeholder="Title">
+      <textarea id="description" placeholder="Description"></textarea>
+      <button id="addBtn">Add</button>
+    </div>
+
+    <!-- Right Side: Task List -->
+    <div class="task-list-container">
+      <h2>Recent Tasks</h2>
+      <div id="taskList" class="task-list"></div>
+    </div>
+  </div>
+
+  <!-- Correct JS path -->
+  <script src="app.js"></script>
+</body>
+</html>

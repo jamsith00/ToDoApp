@@ -1,0 +1,259 @@
+/* Your CSS code here */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    /* ... rest of your CSS */
+}
+
+
+/* ====== RESET & BASE ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ====== MAIN CONTAINER ====== */
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    min-height: 650px;
+}
+
+/* ====== LEFT FORM CONTAINER ====== */
+.form-container {
+    flex: 1;
+    padding: 40px;
+    background: #f8f9fa;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-container h2 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 24px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-container input:focus {
+    border-color: #667eea;
+}
+
+.form-container textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    resize: vertical;
+    min-height: 120px;
+    transition: border-color 0.3s;
+}
+
+.form-container textarea:focus {
+    border-color: #667eea;
+}
+
+.form-container button {
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin-top: 10px;
+}
+
+.form-container button:hover {
+    transform: translateY(-2px);
+}
+
+/* ====== RIGHT TASK LIST CONTAINER ====== */
+.task-list-container {
+    flex: 1;
+    padding: 40px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-list-container h2 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 24px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.task-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Custom scrollbar */
+.task-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.task-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+/* ====== TASK ITEMS ====== */
+.task {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-left: 4px solid #667eea;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: transform 0.2s;
+}
+
+.task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.task-details {
+    flex: 1;
+}
+
+.task-details h3 {
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.task-details p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.task button {
+    padding: 8px 16px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.3s;
+    min-width: 80px;
+}
+
+.task button:hover {
+    background: #218838;
+}
+
+/* ====== COMPLETED TASKS ====== */
+.task.done {
+    background: #f8f9fa;
+    border-left-color: #6c757d;
+    opacity: 0.8;
+}
+
+.task.done .task-details h3 {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.task.done .task-details p {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.task.done button {
+    background: #6c757d;
+}
+
+.task.done button:hover {
+    background: #5a6268;
+}
+
+/* ====== RESPONSIVE DESIGN ====== */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        min-height: auto;
+    }
+    
+    .form-container {
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .form-container,
+    .task-list-container {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-container,
+    .task-list-container {
+        padding: 20px;
+    }
+    
+    .task {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .task button {
+        align-self: flex-end;
+    }
+}
